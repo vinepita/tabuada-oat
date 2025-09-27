@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabuada</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #e0f7fa;
+        }
+        .container {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: white;
+            width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tabuada</h1>
+        <input type="number" id="numero" placeholder="Número" min="1">
+        <button onclick="gerarTabuada()">Gerar Tabuada</button>
+        <div id="resultado" class="result"></div>
+    </div>
+
+    <script>
+        function gerarTabuada() {
+            const numero = document.getElementById('numero').value;
+            const resultado = document.getElementById('resultado');
+            if (numero === '' || isNaN(numero)) {
+                resultado.innerHTML = "Por favor, insira um número válido!";
+                return;
+            }
+            let tabuada = '';
+            for (let i = 1; i <= 10; i++) {
+                tabuada += `${numero} x ${i} = ${numero * i}<br>`;
+            }
+            resultado.innerHTML = tabuada;
+        }
+    </script>
+</body>
+</html>
